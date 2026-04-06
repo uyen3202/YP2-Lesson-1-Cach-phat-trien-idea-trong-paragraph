@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developing Ideas Task 2 - IELTS Practice</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-green': '#1b5e20',
+                        'light-green': '#4caf50',
+                        'bg-pale': '#f1f8e9'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #4caf50; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #1b5e20; }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .banner-enter { animation: slideDown 0.4s ease-out forwards; }
+
+        /* Custom Radio Styling */
+        input[type="radio"] {
+            accent-color: #1b5e20;
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+        }
+        
+        /* Highlight animation for scrolling */
+        .highlight-pulse { animation: pulseBg 1.5s ease-out; }
+        @keyframes pulseBg {
+            0% { background-color: #fef08a; }
+            100% { background-color: transparent; }
+        }
+        
+        /* Red Oval Highlight for Diagram */
+        .red-oval-highlight {
+            border: 2px solid #ef4444;
+            border-radius: 50%;
+            padding: 2px 10px;
+            color: #b91c1c;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: inset 0 0 0 1px rgba(239,68,68,0.2);
+        }
+    </style>
+</head>
+<!-- Padding bottom lớn để không bị che bởi thanh fixed footer -->
+<body class="bg-bg-pale text-gray-800 min-h-screen flex flex-col pb-24">
+
+    <!-- Top Result Pill (Hiển thị điểm và thời gian sau khi nộp bài) -->
+    <div id="topResultPill" class="hidden fixed top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.1)] border border-gray-200 px-5 py-2 z-[60] flex items-center gap-3 text-sm transition-all duration-500">
+        <div class="text-gray-500 font-medium tracking-widest"><i class="fa-regular fa-clock mr-1"></i><span id="finalTimeDisplay">00:00:00</span></div>
+        <div class="w-px h-4 bg-gray-300"></div>
+        <div class="font-bold text-dark-green"><span id="finalScoreDisplay" class="text-base">0/9</span> câu đúng</div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-[#e8f5e9] border-b-2 border-light-green px-6 py-3 flex items-center shadow-sm sticky top-0 z-40">
+        <i class="fa-regular fa-file-lines text-light-green text-2xl mr-3"></i>
+        <h1 class="text-light-green text-2xl font-semibold">Writing Lesson: Phát triển ý trong đoạn Body</h1>
+    </header>
+
+    <!-- Share Banner -->
+    <div id="shareBanner" class="hidden bg-dark-green text-white px-6 py-3 flex justify-between items-center shadow-md z-50 sticky top-[60px]">
+        <div class="flex items-center">
+            <i class="fa-solid fa-circle-check text-light-green mr-2 text-xl"></i>
+            <span id="bannerText">Nộp bài thành công! Copy link bên dưới để xem lại kết quả hoặc chia sẻ.</span>
+        </div>
+        <button onclick="copyShareLink()" class="bg-light-green hover:bg-green-600 text-white px-4 py-1.5 rounded text-sm font-medium transition flex items-center shadow">
+            <i class="fa-regular fa-copy mr-2"></i> Copy Link
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl mx-auto w-full flex flex-col md:flex-row gap-6 p-6">
+        
+        <!-- Left Column: Theory & Dictionary -->
+        <div class="w-full md:w-5/12 flex flex-col gap-6">
+            
+            <!-- Theory Section (Recreated Diagram) -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+                <h2 class="text-dark-green text-xl font-bold mb-4">Cách phát triển idea trong paragraph</h2>
+                
+                <div class="border-2 border-light-green rounded-2xl p-6 bg-[#fcfdfc] relative overflow-hidden">
+                    <div class="absolute top-0 left-0 bg-[#f8f0e3] text-red-800 text-xs font-bold px-3 py-1.5 rounded-br-lg shadow-sm">LESSON 1 – EXERCISE 2</div>
+                    
+                    <!-- Diagram Content -->
+                    <div class="flex flex-col items-center space-y-8 text-sm mt-8">
+                        <!-- Introduction -->
+                        <div class="flex items-center justify-between w-full">
+                            <div class="bg-light-green text-white font-bold px-4 py-1.5 rounded shadow-sm w-32 text-center">Introduction</div>
+                            <div class="flex flex-col items-center flex-1 ml-4">
+                                <div class="border-2 border-dark-green rounded-full px-4 py-1 font-bold text-dark-green relative bg-white z-10">
+                                    Paraphrasing
+                                </div>
+                                <div class="text-dark-green font-semibold mt-1">Thesis statement</div>
+                            </div>
+                        </div>
+
+                        <!-- Body 1 -->
+                        <div class="w-full">
+                            <div class="text-center text-dark-green font-bold mb-2">Topic sentence 1</div>
+                            <div class="flex items-start justify-between w-full">
+                                <div class="bg-light-green text-white font-bold px-4 py-1.5 rounded shadow-sm w-24 text-center mt-2">Body 1</div>
+                                <div class="flex-1 flex justify-around pl-4">
+                                    <div class="text-center">
+                                        <div class="font-bold">Supporting idea 1</div>
+                                        <div class="italic mt-2 text-[11px] flex flex-col items-center">
+                                            <i class="fa-solid fa-arrow-turn-up fa-rotate-90 text-light-green mb-1"></i>
+                                            <span class="red-oval-highlight">Core idea + Development</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="font-bold">Supporting idea 2</div>
+                                        <div class="italic mt-2 text-[11px] flex flex-col items-center">
+                                            <i class="fa-solid fa-arrow-turn-up fa-rotate-90 text-light-green mb-1"></i>
+                                            <span class="red-oval-highlight">Core idea + Development</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Body 2 -->
+                        <div class="w-full">
+                            <div class="text-center text-dark-green font-bold mb-2">Topic sentence 2</div>
+                            <div class="flex items-start justify-between w-full">
+                                <div class="bg-light-green text-white font-bold px-4 py-1.5 rounded shadow-sm w-24 text-center mt-2">Body 2</div>
+                                <div class="flex-1 flex justify-around pl-4">
+                                    <div class="text-center">
+                                        <div class="font-bold">Supporting idea 1</div>
+                                        <div class="italic mt-2 text-[11px] flex flex-col items-center">
+                                            <i class="fa-solid fa-arrow-turn-up fa-rotate-90 text-light-green mb-1"></i>
+                                            <span class="red-oval-highlight">Core idea + Development</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="font-bold">Supporting idea 2</div>
+                                        <div class="italic mt-2 text-[11px] flex flex-col items-center">
+                                            <i class="fa-solid fa-arrow-turn-up fa-rotate-90 text-light-green mb-1"></i>
+                                            <span class="red-oval-highlight">Core idea + Development</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Conclusion -->
+                        <div class="flex items-center justify-between w-full mt-4">
+                            <div class="bg-light-green text-white font-bold px-4 py-1.5 rounded shadow-sm w-32 text-center">Conclusion</div>
+                            <div class="flex flex-col items-center flex-1 ml-4">
+                                <div class="text-dark-green font-bold">Summarize main ideas</div>
+                                <div class="text-dark-green font-bold mt-1">Restate the answer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smart Dictionary Section -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-light-green border-t-4">
+                <div class="flex justify-between items-center mb-1">
+                    <h3 class="text-dark-green font-bold text-lg"><i class="fa-solid fa-book-open mr-2"></i>Từ Điển</h3>
+                    <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full border">Còn lại: <span id="searchCountBadge" class="font-bold text-dark-green">5</span>/5</span>
+                </div>
+                <p class="text-xs text-gray-400 italic mb-4">Hãy cố gắng sử dụng vốn từ vựng cá nhân thay vì dựa vào từ điển nhiều nhé</p>
+                
+                <div class="space-y-3">
+                    <div class="flex gap-2">
+                        <select id="dictDirection" class="border border-gray-300 rounded p-2 text-sm focus:outline-none focus:border-light-green bg-gray-50 flex-1">
+                            <option value="vn-en">Việt ➔ Anh</option>
+                            <option value="en-vn">Anh ➔ Việt</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <input type="text" id="dictInput" placeholder="Nhập từ hoặc cụm từ (tối đa 5 từ)..." class="border border-gray-300 rounded p-2 w-full text-sm focus:outline-none focus:border-light-green" onkeypress="if(event.key === 'Enter') searchWord()">
+                        <button id="searchBtn" onclick="searchWord()" class="bg-dark-green hover:bg-green-800 text-white px-4 py-2 rounded text-sm transition font-medium whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-magnifying-glass"></i> Tra
+                        </button>
+                    </div>
+                    
+                    <div id="dictResult" class="min-h-[50px] p-3 bg-[#e8f5e9] rounded border border-light-green text-sm hidden"></div>
+
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <h4 class="text-xs font-semibold text-gray-500 mb-2 uppercase">Từ đã tra:</h4>
+                        <ul id="searchHistory" class="text-sm space-y-1 text-gray-700 custom-scrollbar max-h-24 overflow-y-auto"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Quiz Area -->
+        <div class="w-full md:w-7/12 bg-white flex flex-col p-8 rounded-lg shadow-sm border border-gray-100 relative">
+            
+            <div id="gradingModeBanner" class="hidden mb-6 bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-md flex items-center shadow-sm">
+                 <i class="fa-solid fa-spell-check text-blue-600 mr-3 text-xl"></i>
+                 <div>
+                     <p class="font-semibold text-sm">Chế độ Xem Kết Quả</p>
+                     <p class="text-xs">Bài làm đã được chấm điểm. Các thông số ở phía trên cùng màn hình.</p>
+                 </div>
+            </div>
+
+            <!-- Student Info -->
+            <div class="mb-8 border-b pb-6">
+                <label for="studentName" class="block text-sm font-bold text-dark-green mb-2">Họ và Tên học sinh <span class="text-red-500">*</span></label>
+                <input type="text" id="studentName" placeholder="Nhập tên..." class="w-full md:w-1/2 border border-gray-300 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-light-green transition">
+            </div>
+
+            <div class="space-y-10" id="quizContainer">
+                
+                <!-- Section 1 -->
+                <div>
+                    <h2 class="text-xl font-bold text-dark-green mb-4 border-l-4 border-light-green pl-3">Phần 1: Mối quan hệ giữa topic sentence và 2 core ideas</h2>
+                    <div class="text-sm text-gray-600 mb-6 space-y-2">
+                        <p>Như kiến thức đã học, bố cục của mỗi đoạn body đều là như nhau, nên để viết được 1 đoạn body chính xác và thuyết phục, em cần hiểu rõ được quan hệ giữa topic sentence và 2 core ideas.</p>
+                        <p>Hãy làm bài tập dưới đây để hiểu rõ mối quan hệ giữa topic sentence và 2 core ideas nhé, với topic sau:</p>
+                        <p class="bg-gray-50 p-3 rounded border border-gray-200 italic mt-2"><u>Topic:</u> In many countries today, people in cities either live alone or in small family units, rather than in large, extended family groups. Do the advantages outweigh the disadvantages?</p>
+                    </div>
+
+                    <!-- Q1 -->
+                    <div class="mb-8 question-block rounded-lg p-2 transition-colors" id="block-q1">
+                        <p class="font-semibold text-gray-800 mb-2 italic">Câu 1: Giả sử, topic sentence của Body 1 là như sau: "Admittedly, small-unit living may result in a few disadvantages."</p>
+                        <p class="mb-4 text-sm font-medium flex items-center"><span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded mr-2 text-sm border font-bold">1</span> Chọn 2 core ideas phù hợp nhất?</p>
+                        <div class="space-y-3 ml-8 text-sm">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q1" value="A">
+                                <span>Core idea 1 - living far from aging parents | Core idea 2 - fewer family duties</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q1" value="B">
+                                <span>Core idea 1 - fewer family duties | Core idea 2 - greater personal freedom</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q1" value="C">
+                                <span>Core idea 1 - feelings of loneliness | Core idea 2 - increased isolation</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q1" value="D">
+                                <span>Core idea 1 - feelings of isolation | Core idea 2 - living far from aging parents</span>
+                            </label>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-gray-500 ml-8" id="ans-q1"></div>
+
+                        <div id="exp-q1" class="hidden mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm ml-8">
+                            <span class="bg-light-green text-white px-3 py-1 rounded-full text-xs font-bold mr-2"><i class="fa-solid fa-lightbulb"></i> Giải thích</span>
+                            <div class="mt-3 text-gray-700 leading-relaxed">
+                                <b>Giải thích đáp án:</b> Câu topic sentence đưa ra 'disadvantages' thì 2 core ideas phải lần lượt đưa ra 2 disadvantages cụ thể đó là gì (Câu A nêu 1 hại - 1 lợi, câu B nêu 2 lợi), và 2 disadvantages này phải 'tách biệt - không chồng lấn nhau' (Đáp án C bị chồng lấn). Đáp án chính xác nhất là đáp án D.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="mb-8 question-block rounded-lg p-2 transition-colors" id="block-q2">
+                        <p class="font-semibold text-gray-800 mb-2 italic">Câu 2: Giả sử topic sentence của Body 2 là như sau: "However, I believe that the benefits of small-unit living are far more significant."</p>
+                        <p class="mb-4 text-sm font-medium flex items-center"><span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded mr-2 text-sm border font-bold">2</span> Chọn 2 core ideas phù hợp nhất?</p>
+                        <div class="space-y-3 ml-8 text-sm">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q2" value="A">
+                                <span>Core idea 1 - living far from aging parents | Core idea 2 - fewer family duties</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q2" value="B">
+                                <span>Core idea 1 - living far from aging parents | Core idea 2 - greater personal freedom</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q2" value="C">
+                                <span>Core idea 1 - fewer family responsibilities | Core idea 2 - greater personal freedom</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="q2" value="D">
+                                <span>Core idea 1 - more personal freedom | Core idea 2 - greater independence</span>
+                            </label>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-gray-500 ml-8" id="ans-q2"></div>
+
+                        <div id="exp-q2" class="hidden mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm ml-8">
+                            <span class="bg-light-green text-white px-3 py-1 rounded-full text-xs font-bold mr-2"><i class="fa-solid fa-lightbulb"></i> Giải thích</span>
+                            <div class="mt-3 text-gray-700 leading-relaxed">
+                                <b>Giải thích đáp án:</b> Câu topic sentence đưa ra 'benefits' thì 2 core ideas phải lần lượt đưa ra 2 cái lợi cụ thể đó là gì (Câu A và câu B nêu 1 hại - 1 lợi), và 2 cái lợi này phải 'tách biệt - không chồng lấn nhau' (Đáp án D bị chồng lấn). Đáp án chính xác nhất là đáp án C.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 -->
+                <div class="border-t pt-8">
+                    <h2 class="text-xl font-bold text-dark-green mb-4 border-l-4 border-light-green pl-3">Phần 2: Phát triển core idea bằng reason / impact / example</h2>
+                    <div class="text-sm text-gray-600 mb-6 space-y-2">
+                        <p>Mỗi đoạn body mình cần 2 core idea để phát triển lập luận. Vì vậy, khi đã nghĩ và viết ra được core idea rồi thì trước khi bắt tay vào viết development, em nên 'chậm' lại một chút để nghĩ xem mình sẽ phát triển bằng reason / impact / example nhé.</p>
+                        <p class="font-bold text-dark-green mt-4">Mình sẽ cùng nhau phát triển ý cho 2 core ideas ở Body 1 nhé!</p>
+                        <p class="italic text-gray-800">Topic sentence 1 (Body 1): Admittedly, small-unit living may result in a few disadvantages.</p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="mb-8 question-block rounded-lg p-2 transition-colors" id="block-q3">
+                        <p class="font-semibold text-gray-800 mb-2 italic">Câu 3: Core idea 1 (disadvantage 1): "One of them is that doing so could lead to people's feelings of isolation and loneliness."</p>
+                        <p class="mb-4 text-sm font-medium flex items-center"><span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded mr-2 text-sm border font-bold">3</span> Câu development nào là phù hợp nhất?</p>
+                        <div class="space-y-4 ml-8 text-sm">
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q3" value="A" class="mt-1">
+                                <span class="leading-relaxed">A. This results in their lack of daily interaction with other family members, which means that there are fewer opportunities for emotional sharing, especially when faced with challenges in life.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q3" value="B" class="mt-1">
+                                <span class="leading-relaxed">B. This is because these individuals often find it hard to engage in daily conversations with loved ones, which can hinder them from expressing their thoughts and seek advice in times of difficulties.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q3" value="C" class="mt-1">
+                                <span class="leading-relaxed">C. The reason is that this can lead to a buildup of stress in the long run, thereby making these individuals more susceptible to mood disorders or other mental health issues.</span>
+                            </label>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-gray-500 ml-8" id="ans-q3"></div>
+
+                        <div id="exp-q3" class="hidden mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm ml-8">
+                            <span class="bg-light-green text-white px-3 py-1 rounded-full text-xs font-bold mr-2"><i class="fa-solid fa-lightbulb"></i> Giải thích</span>
+                            <div class="mt-3 text-gray-700 leading-relaxed space-y-1">
+                                <p><b>Giải thích đáp án:</b> Core idea đủ hại &rarr; Reason</p>
+                                <p><b>Câu A:</b> Dùng sai 'result in' - gây ra, vì thông tin ở câu này đang đưa ra reason &rarr; đổi thành 'result from' thì đây cũng là 1 câu development phù hợp.</p>
+                                <p><b>Câu B:</b> Nêu reason hợp lý và dùng ngôn ngữ reason chính xác.</p>
+                                <p><b>Câu C:</b> Dùng sai 'the reason is that' - mở ra reason, nhưng phía sau là đẩy thêm 'impact'. Ở core idea, "feelings of isolation and loneliness" - cảm giác cô lập và đơn độc thì đã đủ hại rồi, nên nếu đẩy thêm impact thì sẽ khá là cực đoan. Mình cần nêu reason để làm rõ cái hại đó sẽ phù hợp hơn.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="mb-8 question-block rounded-lg p-2 transition-colors" id="block-q4">
+                        <p class="font-semibold text-gray-800 mb-2 italic">Câu 4: Core idea 2 (disadvantage 2): "Another drawback is that young individuals tend to reside in major cities, which can be very dangerous for their aging parents."</p>
+                        <p class="mb-4 text-sm font-medium flex items-center"><span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded mr-2 text-sm border font-bold">4</span> Câu development nào là phù hợp nhất?</p>
+                        <div class="space-y-4 ml-8 text-sm">
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q4" value="A" class="mt-1">
+                                <span class="leading-relaxed">A. This could lead to constant feelings of loneliness and insecurities among these elderly people, particularly those living in remote areas, which causes severe damage to their mental health.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q4" value="B" class="mt-1">
+                                <span class="leading-relaxed">B. This may consequently result in many young people's deep feelings of regret for the rest of their lives if such urgent and alarming situations occur to their parents.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q4" value="C" class="mt-1">
+                                <span class="leading-relaxed">C. A case in point is when these elderly people suffer from strokes or heart attacks, which makes it impossible for their long-distance children to provide immediate support.</span>
+                            </label>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-gray-500 ml-8" id="ans-q4"></div>
+                        
+                        <div id="exp-q4" class="hidden mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm ml-8">
+                            <span class="bg-light-green text-white px-3 py-1 rounded-full text-xs font-bold mr-2"><i class="fa-solid fa-lightbulb"></i> Giải thích</span>
+                            <div class="mt-3 text-gray-700 leading-relaxed space-y-1">
+                                <p><b>Giải thích đáp án:</b> Core idea đủ hại (very dangerous) &rarr; Reason / Example</p>
+                                <p><b>Câu A:</b> đẩy impact quá đà, hơi overgeneralize khi dùng 'causes severe damage to their mental health'.</p>
+                                <p><b>Câu B:</b> đẩy impact chung chung và người đọc sẽ không hiểu vì sao con cái lại hối hận và 'such urgent and alarming situations' ở đây là gì, do chúng chưa được đề cập phía trước.</p>
+                                <p><b>Câu C:</b> core idea đã nói 'việc con cái sống ở xa thì nguy hiểm cho cha mẹ lớn tuổi' &rarr; nêu ví dụ "1 trường hợp cụ thể mà ở đó cha mẹ có thể gặp nguy hiểm khi sống xa con cái" là hợp lý nhất (ở example này đã lồng ghép luôn cả reason).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-gray-600 mb-6 space-y-2 border-t pt-6 mt-6">
+                        <p class="font-bold text-dark-green">Mình sẽ cùng nhau phát triển ý cho 2 core ideas ở Body 2 nhé!</p>
+                        <p class="italic text-gray-800">Topic sentence 2 (Body 2): "However, I believe that the benefits of small-unit living are far more significant."</p>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="mb-8 question-block rounded-lg p-2 transition-colors" id="block-q5">
+                        <p class="font-semibold text-gray-800 mb-2 italic">Câu 5: Core idea 1: "One advantage is that these individuals could have fewer family responsibilities, which leads to their increased availability of time and energy."</p>
+                        <p class="mb-4 text-sm font-medium flex items-center"><span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded mr-2 text-sm border font-bold">5</span> Câu development nào là phù hợp nhất?</p>
+                        <div class="space-y-4 ml-8 text-sm">
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q5" value="A" class="mt-1">
+                                <span class="leading-relaxed">A. With fewer family obligations, they can invest more time and effort in skill development and networking to have better career advancement opportunities, thereby potentially earning them higher salaries and greater job satisfaction.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q5" value="B" class="mt-1">
+                                <span class="leading-relaxed">B. Thanks to reduced family duties, young people, especially teenagers, can freely get immersed in leisure activities such as gaming without being complained or scolded by their parents.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q5" value="C" class="mt-1">
+                                <span class="leading-relaxed">C. This can be explained by the fact that families of ten members definitely involve more daily household chores and greater financial burdens than smaller families with just two members.</span>
+                            </label>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-gray-500 ml-8" id="ans-q5"></div>
+
+                        <div id="exp-q5" class="hidden mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm ml-8">
+                            <span class="bg-light-green text-white px-3 py-1 rounded-full text-xs font-bold mr-2"><i class="fa-solid fa-lightbulb"></i> Giải thích</span>
+                            <div class="mt-3 text-gray-700 leading-relaxed space-y-1">
+                                <p><b>Giải thích đáp án:</b> Core idea chưa đủ lợi &rarr; Impact</p>
+                                <p><b>Câu A:</b> impact hợp lý.</p>
+                                <p><b>Câu B:</b> impact rất 'informal' và ko thực sự CÓ LỢI với cái nhìn khách quan.</p>
+                                <p><b>Câu C:</b> core idea chưa đủ lợi &rarr; nêu reason chưa giúp cái lợi của mình thuyết phục hơn. || Vả lại, reason đưa ra ở đây ở 'huề vốn' chút xíu thì nó quá hiển nhiên là 'nhà đông người hơn thì nhiều việc hơn, và ngược lại'.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="mb-8 question-block rounded-lg p-2 transition-colors" id="block-q6">
+                        <p class="font-semibold text-gray-800 mb-2 italic">Câu 6: Core idea 2 là: "In addition, living in a small-unit family also affords people personal freedom and greater autonomy in many aspects of life."</p>
+                        <p class="mb-4 text-sm font-medium flex items-center"><span class="bg-gray-100 text-gray-500 px-2 py-0.5 rounded mr-2 text-sm border font-bold">6</span> Câu development nào là phù hợp nhất?</p>
+                        <div class="space-y-4 ml-8 text-sm">
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q6" value="A" class="mt-1">
+                                <span class="leading-relaxed">A. For instance, in Vietnam, many young couples these days are living separately from their parents, which enables them to adopt more modern parenting styles without the interference from conservative grandparents.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q6" value="B" class="mt-1">
+                                <span class="leading-relaxed">B. Thanks to this, these independent individuals can make their own decisions without being influenced by others, especially those related to education and career choice.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q6" value="C" class="mt-1">
+                                <span class="leading-relaxed">C. This allows individuals to freely express themselves and adopt their favorite fashion styles without fears of judgements from relatives and neighbors.</span>
+                            </label>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-gray-500 ml-8" id="ans-q6"></div>
+
+                        <div id="exp-q6" class="hidden mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm ml-8">
+                            <span class="bg-light-green text-white px-3 py-1 rounded-full text-xs font-bold mr-2"><i class="fa-solid fa-lightbulb"></i> Giải thích</span>
+                            <div class="mt-3 text-gray-700 leading-relaxed space-y-1">
+                                <p><b>Giải thích đáp án:</b> Core idea đủ lợi (tự do, tự chủ trong nhiều khía cạnh cuộc sống là quá tốt rồi) &rarr; nêu reason ở đây thì 'do không có ai quản và không bị làm phiền' thì người đọc sẽ chưa thấy rõ được sự freedom và autonomy đó ở 'many aspects' là như thế nào? &rarr; Nêu EXAMPLE là hợp lý nhất.</p>
+                                <p><b>Câu A:</b> nêu example rất hợp lý và có liên quan chặt chẽ đến core idea - làm rõ 'people' là ai và 'aspect' nào.</p>
+                                <p><b>Câu B:</b> impact không hợp lý vì việc 'tự đưa ra quyết định về education và career choice mà không bị tác động bởi người khác' nó không phải là lợi ích rõ của việc 'sống chung' hay 'sống riêng' mà nó phụ thuộc nhiều hơn vào tính cách/mong muốn của chính bản thân và gia đình.</p>
+                                <p><b>Câu C:</b> impact không hợp lý, không rõ lợi cho phần đông xã hội và hơi informal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3 -->
+                <div class="border-t pt-8">
+                    <h2 class="text-xl font-bold text-dark-green mb-4 border-l-4 border-light-green pl-3">Phần 3: Language để phát triển core idea = reason/impact/example</h2>
+                    <div class="text-sm text-gray-600 mb-6 space-y-2">
+                        <p>Vì cách develop core idea bằng reason / impact / example rất quan trọng trong IELTS Writing task 2, nên mình cùng nhau làm thêm 1 số câu hỏi để củng cố language để đưa ra reason / impact / example nhaa!</p>
+                        <p class="font-medium">Các câu hỏi sau đây chỉ tập trung vào language nên em ĐỪNG quá đặt nặng phần develop nhé!</p>
+                    </div>
+                    
+                    <!-- Q7 -->
+                    <div class="mb-8 question-block rounded-lg p-2 transition-colors" id="block-q7">
+                        <p class="font-semibold text-gray-800 mb-2 italic">Câu 7: Câu development example nào sử dụng language chính xác nhất?</p>
+                        <p class="mb-4 text-sm font-medium flex items-center bg-gray-50 p-3 rounded">
+                            <span class="bg-white text-gray-500 px-2 py-0.5 rounded mr-2 text-sm border font-bold">7</span> 
+                            Với core idea là: "One of them is that doing so could lead to people's feelings of isolation and loneliness."
+                        </p>
+                        <div class="space-y-4 ml-8 text-sm">
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q7" value="A" class="mt-1">
+                                <span class="leading-relaxed">A. Because these individuals find it difficult to engage in daily conversations with loved ones.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q7" value="B" class="mt-1">
+                                <span class="leading-relaxed">B. The reason is that these individuals feel hard to engage in daily conversations with loved ones.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q7" value="C" class="mt-1">
+                                <span class="leading-relaxed">C. This is due to these individuals finding it difficult to engage in daily conversations with loved ones.</span>
+                            </label>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-gray-500 ml-8" id="ans-q7"></div>
+
+                        <div id="exp-q7" class="hidden mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm ml-8">
+                            <span class="bg-light-green text-white px-3 py-1 rounded-full text-xs font-bold mr-2"><i class="fa-solid fa-lightbulb"></i> Giải thích</span>
+                            <div class="mt-3 text-gray-700 leading-relaxed space-y-1">
+                                <p><b>Giải thích đáp án:</b></p>
+                                <p><b>Câu A:</b> Sai ở 'because', vì câu thiếu main clause &rarr; THIS IS BECAUSE + S + V.</p>
+                                <p><b>Câu B:</b> Sai ở 'feel hard to do sth' &rarr; sb feel ADJ = cảm xúc của chính ai đó. 'Hard' lúc này phải nói về việc "engage in daily conversations with loved ones" mới đúng, không phải "individuals".</p>
+                                <p><b>Câu C:</b> Đúng vì sử dụng được cấu trúc 'due to S + V-ing' và 'find it + adj + to do sth' - cảm thấy như thế nào làm gì.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="mb-8 question-block rounded-lg p-2 transition-colors" id="block-q8">
+                        <p class="font-semibold text-gray-800 mb-2 italic">Câu 8: Câu development example nào sử dụng language chính xác nhất?</p>
+                        <p class="mb-4 text-sm font-medium flex items-center bg-gray-50 p-3 rounded">
+                            <span class="bg-white text-gray-500 px-2 py-0.5 rounded mr-2 text-sm border font-bold">8</span> 
+                            Core idea là: "Another drawback is that young individuals tend to reside in major cities, which can be very dangerous for their aging parents."
+                        </p>
+                        <div class="space-y-4 ml-8 text-sm">
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q8" value="A" class="mt-1">
+                                <span class="leading-relaxed">A. A case in point is these elderly people suffer from strokes or heart attacks.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q8" value="B" class="mt-1">
+                                <span class="leading-relaxed">B. A case in point is the incident in which these old-age parents have strokes or heart attacks.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q8" value="C" class="mt-1">
+                                <span class="leading-relaxed">C. A case in point is when such parents suddenly experiencing strokes or heart attacks.</span>
+                            </label>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-gray-500 ml-8" id="ans-q8"></div>
+
+                        <div id="exp-q8" class="hidden mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm ml-8">
+                            <span class="bg-light-green text-white px-3 py-1 rounded-full text-xs font-bold mr-2"><i class="fa-solid fa-lightbulb"></i> Giải thích</span>
+                            <div class="mt-3 text-gray-700 leading-relaxed space-y-1">
+                                <p><b>Giải thích đáp án:</b> "A case in point is + noun / noun phrase / noun clause".</p>
+                                <p><b>Câu A:</b> theo sau 'is' là clause => sai.</p>
+                                <p><b>Câu B:</b> theo sau 'is' là Noun phrase => đúng.</p>
+                                <p><b>Câu C:</b> theo sau 'is' là Noun clause nhưng "experiencing" lại không phải V => phải đổi thành "experience" mới đúng.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="mb-8 question-block rounded-lg p-2 transition-colors" id="block-q9">
+                        <p class="font-semibold text-gray-800 mb-2 italic">Câu 9: Câu development example nào sử dụng language chính xác nhất?</p>
+                        <p class="mb-4 text-sm font-medium flex items-center bg-gray-50 p-3 rounded">
+                            <span class="bg-white text-gray-500 px-2 py-0.5 rounded mr-2 text-sm border font-bold">9</span> 
+                            Với core idea là: "One advantage is that these individuals could have fewer family responsibilities, which leads to their increased availability of time and energy."
+                        </p>
+                        <div class="space-y-4 ml-8 text-sm">
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q9" value="A" class="mt-1">
+                                <span class="leading-relaxed">A. Therefore, this results in them having more time and efforts in skill development to have better career advancement opportunities.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q9" value="B" class="mt-1">
+                                <span class="leading-relaxed">B. As a result, this causes them to invest these saved resources to enhance critical skills for better chances of career development.</span>
+                            </label>
+                            <label class="flex items-start space-x-3 cursor-pointer">
+                                <input type="radio" name="q9" value="C" class="mt-1">
+                                <span class="leading-relaxed">C. Thus, this provides them more time and energy to focus on developing different skill sets to quickly move up the career ladder.</span>
+                            </label>
+                        </div>
+                        <div class="mt-3 text-sm font-bold text-gray-500 ml-8" id="ans-q9"></div>
+
+                        <div id="exp-q9" class="hidden mt-4 bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm ml-8">
+                            <span class="bg-light-green text-white px-3 py-1 rounded-full text-xs font-bold mr-2"><i class="fa-solid fa-lightbulb"></i> Giải thích</span>
+                            <div class="mt-3 text-gray-700 leading-relaxed space-y-1">
+                                <p><b>Giải thích đáp án:</b></p>
+                                <p>Cấu trúc cần học - result in sb DOING sth</p>
+                                <p><b>Câu A:</b> Đúng cấu trúc.</p>
+                                <p><b>Câu B:</b> 'cause sb to do sth' chỉ dùng cho nét nghĩa 'tiêu cực'.</p>
+                                <p><b>Câu C:</b> provide sb WITH sth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="hidden mt-6 flex justify-end gap-3 border-t pt-6" id="actionButtonsContainer">
+                <button id="submitBtnMain" class="bg-dark-green hover:bg-green-800 text-white px-8 py-3 rounded-md font-medium transition shadow-md flex items-center">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> Nộp Bài & Xem Đáp Án
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Fixed Bottom Question Tracker & Submit Bar -->
+    <div class="fixed bottom-0 left-0 w-full bg-[#fcf9f5] border-t border-gray-200 px-4 py-3 sm:px-6 z-50 flex items-center justify-between shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+        <div id="questionTracker" class="border-2 border-light-green rounded-lg px-3 py-1.5 bg-white flex flex-wrap gap-2 shadow-sm">
+            <!-- Dynamic Tracker Nodes for 9 questions -->
+            <div id="track-1" onclick="scrollToQuestion(1)" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs">1</div>
+            <div id="track-2" onclick="scrollToQuestion(2)" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs">2</div>
+            <div id="track-3" onclick="scrollToQuestion(3)" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs">3</div>
+            <div id="track-4" onclick="scrollToQuestion(4)" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs">4</div>
+            <div id="track-5" onclick="scrollToQuestion(5)" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs">5</div>
+            <div id="track-6" onclick="scrollToQuestion(6)" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs">6</div>
+            <div id="track-7" onclick="scrollToQuestion(7)" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs">7</div>
+            <div id="track-8" onclick="scrollToQuestion(8)" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs">8</div>
+            <div id="track-9" onclick="scrollToQuestion(9)" class="w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs">9</div>
+        </div>
+        
+        <div class="flex gap-3">
+            <button id="submitBtn" onclick="submitQuiz()" class="bg-dark-green hover:bg-green-800 text-white px-5 sm:px-8 py-2 rounded-full font-bold transition shadow-md whitespace-nowrap">
+                Nộp Bài
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 0. TIMER LOGIC ---
+        let timerInterval;
+        let elapsedSeconds = 0;
+
+        function formatTime(seconds) {
+            const h = Math.floor(seconds / 3600);
+            const m = Math.floor((seconds % 3600) / 60);
+            const s = seconds % 60;
+            return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+            }, 1000);
+        }
+
+        // --- 1. DICTIONARY SYSTEM (Google Translate Direct) ---
+        let searchCount = 0;
+        const MAX_SEARCH = 5;
+        let searchHistoryList = [];
+
+        const dictionaryCache = {
+            'vn-en_sự thật': 'fact', 'en-vn_fact': 'sự thật',
+            'vn-en_quan điểm': 'opinion', 'en-vn_opinion': 'quan điểm'
+        };
+
+        async function fetchTranslation(text, direction) {
+            const sourceLang = direction === 'vn-en' ? 'vi' : 'en';
+            const targetLang = direction === 'vn-en' ? 'en' : 'vi';
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error("HTTP Error");
+                const data = await response.json();
+                let translatedText = '';
+                if (data && data[0]) {
+                    for (let i = 0; i < data[0].length; i++) {
+                        if (data[0][i][0]) translatedText += data[0][i][0];
+                    }
+                    return translatedText.trim();
+                }
+                return "Không thể dịch.";
+            } catch (error) {
+                console.error("Lỗi Google Translate:", error);
+                throw error;
+            }
+        }
+
+        async function searchWord() {
+            if (searchCount >= MAX_SEARCH) {
+                showDictResult("Đã hết lượt tra cứu (5/5).", true);
+                return;
+            }
+
+            const inputElement = document.getElementById('dictInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const word = inputElement.value.trim();
+            const direction = document.getElementById('dictDirection').value;
+
+            if (!word) {
+                showDictResult("Vui lòng nhập từ/cụm từ.", true); return;
+            }
+            if (word.split(/\s+/).length > 5) {
+                showDictResult("Tối đa 5 từ trong một lần.", true); return;
+            }
+
+            searchBtn.disabled = true;
+            searchBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+            
+            try {
+                let translatedText = "";
+                const cacheKey = `${direction}_${word.toLowerCase()}`;
+                
+                if (dictionaryCache[cacheKey]) translatedText = dictionaryCache[cacheKey];
+                else {
+                    translatedText = await fetchTranslation(word, direction);
+                    dictionaryCache[cacheKey] = translatedText;
+                }
+                
+                let resultHtml = `
+                    <div class="text-gray-600 text-xs mb-1">${direction === 'vn-en' ? 'Anh' : 'Việt'}</div>
+                    <div class="font-bold text-dark-green text-lg">${translatedText}</div>
+                `;
+                let recordForHistory = `${direction === 'vn-en' ? 'VN-EN' : 'EN-VN'}: <b>${word}</b> ➔ ${translatedText}`;
+
+                searchCount++;
+                document.getElementById('searchCountBadge').innerText = MAX_SEARCH - searchCount;
+                if (searchCount >= MAX_SEARCH) inputElement.disabled = true;
+                
+                searchBtn.disabled = false;
+                searchBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Tra';
+
+                showDictResult(resultHtml);
+                addToHistory(recordForHistory);
+                inputElement.value = ""; 
+            } catch (err) {
+                showDictResult("Lỗi kết nối.", true);
+                searchBtn.disabled = false;
+                searchBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Tra';
+            }
+        }
+
+        function showDictResult(htmlContent, isError = false) {
+            const resultDiv = document.getElementById('dictResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = isError ? "min-h-[50px] p-3 bg-red-50 rounded border border-red-300 text-sm mt-3" : "min-h-[50px] p-3 bg-[#e8f5e9] rounded border border-light-green text-sm mt-3";
+            resultDiv.innerHTML = isError ? `<span class="text-red-600 font-medium">${htmlContent}</span>` : htmlContent;
+        }
+
+        function addToHistory(recordText) {
+            searchHistoryList.push(recordText);
+            const ul = document.getElementById('searchHistory');
+            const li = document.createElement('li');
+            li.innerHTML = `<i class="fa-solid fa-check text-light-green mr-1"></i> ${recordText}`;
+            ul.prepend(li);
+        }
+
+        // --- 2. QUIZ DATA & GRADING LOGIC ---
+        const answerKey = {
+            q1: { type: 'radio', ans: 'D' },
+            q2: { type: 'radio', ans: 'C' },
+            q3: { type: 'radio', ans: 'B' },
+            q4: { type: 'radio', ans: 'C' },
+            q5: { type: 'radio', ans: 'A' },
+            q6: { type: 'radio', ans: 'A' },
+            q7: { type: 'radio', ans: 'C' },
+            q8: { type: 'radio', ans: 'B' },
+            q9: { type: 'radio', ans: 'A' }
+        };
+
+        function getStudentAnswers() {
+            let studentAns = {};
+            const questionIds = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9'];
+            questionIds.forEach(q => {
+                const checked = document.querySelector(`input[name="${q}"]:checked`);
+                studentAns[q] = checked ? checked.value : '';
+            });
+            return studentAns;
+        }
+
+        function gradeAndDisplay(studentAns) {
+            let correctCount = 0;
+            const totalQuestions = 9;
+
+            for (const [qId, data] of Object.entries(answerKey)) {
+                let userVal = studentAns[qId] || '';
+                let isCorrect = (userVal === data.ans);
+
+                if(userVal) {
+                    let radio = document.querySelector(`input[name="${qId}"][value="${userVal}"]`);
+                    if(radio) radio.checked = true;
+                }
+                
+                let ansBox = document.getElementById(`ans-${qId}`);
+                if(ansBox) {
+                    ansBox.innerHTML = `Lựa chọn của em: <span class="${isCorrect ? 'text-green-600' : 'text-red-600 line-through'}">${userVal || 'Chưa chọn'}</span> &nbsp;&nbsp; Đáp án: <span class="text-green-600">${data.ans}</span>`;
+                }
+
+                if(isCorrect) correctCount++;
+
+                // Update Tracker UI after grading
+                const qNum = qId.substring(1);
+                const trackerEl = document.getElementById(`track-${qNum}`);
+                if (trackerEl) {
+                    trackerEl.classList.add('graded-tracker');
+                    if (isCorrect) {
+                        trackerEl.className = 'w-7 h-7 rounded-full flex items-center justify-center font-bold text-white bg-green-500 shadow cursor-pointer transition-all hover:scale-110 text-xs graded-tracker border border-green-600';
+                    } else {
+                        trackerEl.className = 'w-7 h-7 rounded-full flex items-center justify-center font-bold text-white bg-[#ff4d4f] shadow cursor-pointer transition-all hover:scale-110 text-xs graded-tracker border border-red-600';
+                    }
+                }
+
+                // Show explanations
+                const expBox = document.getElementById(`exp-${qId}`);
+                if(expBox) expBox.classList.remove('hidden');
+            }
+
+            // Display Top Result Pill
+            const topPill = document.getElementById('topResultPill');
+            const scoreDisplay = document.getElementById('finalScoreDisplay');
+            const timeDisplay = document.getElementById('finalTimeDisplay');
+            
+            if (topPill && scoreDisplay && timeDisplay) {
+                scoreDisplay.innerText = `${correctCount}/${totalQuestions}`;
+                timeDisplay.innerText = formatTime(elapsedSeconds);
+                topPill.classList.remove('hidden');
+            }
+
+            // Disable all inputs
+            document.querySelectorAll('#quizContainer input').forEach(el => el.disabled = true);
+        }
+
+        // --- 3. LIVE QUESTION TRACKER LOGIC ---
+        function setupLiveTracking() {
+            const questionIds = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9'];
+            
+            questionIds.forEach(qId => {
+                const radios = document.querySelectorAll(`input[name="${qId}"]`);
+                radios.forEach(radio => {
+                    radio.addEventListener('change', () => updateTrackerState(qId, true));
+                });
+            });
+        }
+
+        function updateTrackerState(qId, isAnswered) {
+            const qNum = qId.substring(1);
+            const trackerEl = document.getElementById(`track-${qNum}`);
+            
+            if (trackerEl && !trackerEl.classList.contains('graded-tracker')) {
+                if (isAnswered) {
+                    trackerEl.className = 'w-7 h-7 rounded-full flex items-center justify-center font-bold text-dark-green bg-[#e8f5e9] border border-light-green cursor-pointer transition-all hover:scale-110 text-xs';
+                } else {
+                    trackerEl.className = 'w-7 h-7 rounded-full flex items-center justify-center font-bold text-gray-400 bg-white border border-gray-200 cursor-pointer transition-all hover:scale-110 text-xs';
+                }
+            }
+        }
+
+        function scrollToQuestion(qNum) {
+            let targetId = `block-q${qNum}`;
+            const el = document.getElementById(targetId);
+            if(el) {
+                const y = el.getBoundingClientRect().top + window.scrollY - 100;
+                window.scrollTo({top: y, behavior: 'smooth'});
+                
+                el.classList.remove('highlight-pulse');
+                void el.offsetWidth;
+                el.classList.add('highlight-pulse');
+            }
+        }
+
+        // --- 4. URL ENCODING LOGIC (Base64 URL Safe - Robust Unicode Support) ---
+        function encodePayload(payloadObj) {
+            const jsonStr = JSON.stringify(payloadObj);
+            // Sử dụng TextEncoder chuẩn để xử lý an toàn 100% tiếng Việt
+            const bytes = new TextEncoder().encode(jsonStr);
+            const binString = Array.from(bytes, (byte) => String.fromCodePoint(byte)).join("");
+            const b64 = btoa(binString);
+            // Làm cho an toàn với URL (URL-Safe)
+            return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodePayload(encodedStr) {
+            // Khôi phục ký tự Base64
+            let b64 = encodedStr.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4 !== 0) b64 += '=';
+            
+            // Giải mã an toàn bằng TextDecoder
+            const binString = atob(b64);
+            const bytes = new Uint8Array(binString.length);
+            for (let i = 0; i < binString.length; i++) {
+                bytes[i] = binString.charCodeAt(i);
+            }
+            const jsonStr = new TextDecoder().decode(bytes);
+            return JSON.parse(jsonStr);
+        }
+
+        function submitQuiz() {
+            const name = document.getElementById('studentName').value.trim();
+            if (!name) {
+                showMessageBox("Vui lòng nhập Họ và Tên trước khi nộp bài!", true);
+                document.getElementById('studentName').focus();
+                return;
+            }
+
+            clearInterval(timerInterval);
+
+            const answers = getStudentAnswers();
+            
+            const payload = { n: name, a: answers, h: searchHistoryList, t: elapsedSeconds };
+            try {
+                const encoded = encodePayload(payload);
+                const baseUrl = window.location.href.split('?')[0].split('#')[0];
+                window.currentShareUrl = `${baseUrl}?data=${encoded}`;
+
+                gradeAndDisplay(answers);
+
+                document.getElementById('submitBtn').style.display = 'none';
+                document.getElementById('studentName').readOnly = true;
+                document.getElementById('studentName').classList.add('bg-gray-100', 'text-gray-500');
+                
+                const banner = document.getElementById('shareBanner');
+                banner.classList.remove('hidden');
+                banner.classList.add('banner-enter');
+                window.scrollTo({top: 0, behavior: 'smooth'});
+
+            } catch (err) {
+                showMessageBox("Có lỗi xảy ra khi tạo link.", true);
+            }
+        }
+
+        // --- 5. COPY LINK & UTILS ---
+        function copyShareLink() {
+            if (!window.currentShareUrl) return;
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(window.currentShareUrl)
+                    .then(() => showMessageBox("Đã copy link thành công!"))
+                    .catch(() => executeFallbackCopy(window.currentShareUrl));
+            } else {
+                executeFallbackCopy(window.currentShareUrl);
+            }
+        }
+
+        function executeFallbackCopy(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                if (document.execCommand('copy')) showMessageBox("Đã copy link thành công!");
+                else throw new Error();
+            } catch (err) {
+                window.prompt("Trình duyệt chặn Copy. Vui lòng Copy (Ctrl+C) link bên dưới:", text);
+            } finally {
+                document.body.removeChild(textArea);
+            }
+        }
+
+        function showMessageBox(msg, isError = false) {
+            const box = document.createElement('div');
+            box.style.position = 'fixed';
+            box.style.bottom = '80px';
+            box.style.right = '20px';
+            box.style.backgroundColor = isError ? '#ef4444' : '#1b5e20';
+            box.style.color = 'white';
+            box.style.padding = '12px 24px';
+            box.style.borderRadius = '8px';
+            box.style.zIndex = '1000';
+            box.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-xmark' : 'fa-circle-info'} mr-2"></i> ${msg}`;
+            document.body.appendChild(box);
+            setTimeout(() => { box.style.opacity = '0'; setTimeout(() => document.body.removeChild(box), 300); }, 3000);
+        }
+
+        // --- 6. INITIALIZATION ---
+        window.onload = function() {
+            setupLiveTracking();
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            const dataParam = urlParams.get('data');
+            
+            if (dataParam) {
+                try {
+                    const payload = decodePayload(dataParam);
+                    
+                    if(payload.t !== undefined) elapsedSeconds = payload.t;
+                    
+                    const nameInput = document.getElementById('studentName');
+                    nameInput.value = payload.n;
+                    nameInput.readOnly = true;
+                    nameInput.classList.add('bg-gray-100', 'text-gray-500');
+                    
+                    if (payload.h && payload.h.length > 0) {
+                        const ul = document.getElementById('searchHistory');
+                        payload.h.forEach(item => {
+                            const li = document.createElement('li');
+                            li.innerHTML = `<i class="fa-solid fa-clock-rotate-left text-gray-400 mr-1"></i> ${item}`;
+                            ul.prepend(li);
+                        });
+                    }
+
+                    document.getElementById('searchBtn').disabled = true;
+                    document.getElementById('dictInput').disabled = true;
+                    document.getElementById('dictDirection').disabled = true;
+
+                    document.getElementById('gradingModeBanner').classList.remove('hidden');
+                    document.getElementById('submitBtn').style.display = 'none';
+
+                    gradeAndDisplay(payload.a);
+
+                } catch(e) {
+                    console.error(e);
+                    showMessageBox("Link dữ liệu bị lỗi hoặc không đúng định dạng.", true);
+                }
+            } else {
+                startTimer();
+            }
+        };
+    </script>
+</body>
+</html>
